@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function bodyload(){
+            fetch(' http://127.0.0.1:8080/products')
+            .then(res=>res.json())
+            .then(products=>{
+                products.map(product=>{
+                    var tr = document.createElement("tr");
+                    var tdTitle = document.createElement("td");
+                    var tdPrice = document.createElement("td");
+                    var tdStock = document.createElement("td");
+                    tdTitle.innerHTML = product.title;
+                    tdPrice.innerHTML = product.price;
+                    tdStock.innerHTML = (product.stock===true)?"Available":"Out Of Stock";
+                    tr.appendChild(tdTitle);
+                    tr.appendChild(tdPrice);
+                    tr.appendChild(tdStock);
+
+                    document.querySelector("tbody").appendChild(tr);
+                })
+            })
+        }
+    </script>
+</head>
+<body onload="bodyload()">
+    <table border="1" width="100%">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Price</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+    </body>
+</html>

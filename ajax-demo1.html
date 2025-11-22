@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./node_modules/jquery/dist/jquery.js"></script>
+    
+    <script>
+       $(()=>{
+        
+        var now = new Date();
+        $("p").html(`Page Loaded on : ${now.toLocaleTimeString()}`);
+       
+        $("button").click(()=>{
+
+            $.ajax({
+                method: "get",
+                url: "./note.txt",
+                success: (data)=>{
+                    $("#notes").html(data);
+                }
+            })
+
+        })
+       })
+
+       .ajaxStart(()=>{
+        alert('your request initiated..');
+       })
+       .ajaxSuccess(()=>{
+        alert('your request successfully sent to server.')
+       })
+       .ajaxComplete(()=>{
+        alert('your request processed successfully..');
+       })
+       .ajaxStop(()=>{
+        alert('your request completed and response ready');
+       })
+       .ajaxError((e, jXHR)=>{
+        alert(`${jXHR.status} : ${jXHR.statusText}`);
+       })
+    </script>
+</head>
+<body>
+  <p></p>
+  <button>Load Help</button>
+  <br>
+  <pre id="notes">
+    
+    </pre>  
+</body>
+</html>

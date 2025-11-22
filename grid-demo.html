@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/jsgrid/dist/jsgrid.css">
+    <link rel="stylesheet" href="./node_modules/jsgrid/dist/jsgrid-theme.css">
+    <script src="./node_modules/jquery/dist/jquery.js"></script>
+    <script src="./node_modules/jsgrid/dist/jsgrid.js"></script>
+
+    <script>
+        $(function(){
+            $("#data").jsGrid({
+                width : "100%",
+                height: "400px",
+
+                filtering:true,
+                editing:true,
+                sorting:true,
+                paging:true,
+
+                data:[
+                    {Name: "Samsung Tv", Price: 56000, Stock: true},
+                    {Name: "Mobile", Price: 32000, Stock: true},
+                    {Name: "Watch", Price: 1000, Stock: true},
+
+                ],
+                fields:[
+                    {name: "Name", type:"text", width: 150},
+                    {name: "Price", type:"number", width: 50},
+                    {name: "Stock", type:"checkbox", title: "In Stock", sorting: "true"},
+                    {type:"control"}
+                ]
+            })
+        })
+    </script>
+</head>
+<body>
+  <h2>Products Grid</h2>
+  <div id="data"></div>  
+</body>
+</html>

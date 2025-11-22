@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./node_modules/jquery/dist/jquery.js"></script>
+    <script>
+        $(function() {
+            $("h1").text("jQuery");
+            $("#p1").html("<b><i>Write Less Do More</b></i>");
+            $(".msg").text("It is a Javascript Library.");
+            $(".msg").after("<button>Click Me</button>");
+            $("<button>Print</button>").appendTo("#p1");
+        })
+    </script>
+</head>
+<body>
+    <h1></h1>
+    <p id="p1"></p>
+    <div class="msg"></div>
+</body>
+</html>

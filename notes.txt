@@ -1,0 +1,4 @@
+ Node is single threaded.
+ It executes tasks simultaneously with background process.
+ Every task requires a process ID and other details which you can access using process module .
+Module properties include details like

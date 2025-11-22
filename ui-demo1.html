@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./jquery-ui/jquery-ui.css">
+    <style>
+        aside {
+            border:1px solid black;
+            width: 120px;
+            padding: 10px;
+        }
+    </style>
+    <script src="./node_modules/jquery/dist/jquery.js"></script>
+    <script src="./jquery-ui/jquery-ui.js"></script>
+
+    <script>
+        $(function(){
+            $("#list").menu();
+        })
+    </script>
+</head>
+<body>
+    <ul id="list" style="width: 200px;">
+        <li><div>Home</div></li>
+         <li><div>Electronics</div>
+         <ul>
+             <li><div>Television</div></li>
+              <li><div>Mobile</div></li>
+         </ul>
+        </li>
+        <li>
+            <div>Fashion</div>
+             <ul>
+             <li><div>Kids</div></li>
+              <li><div>Women</div></li>
+              <li><div>Men</div></li>
+         </ul>
+         </li>
+    </ul>
+</body>
+</html>
